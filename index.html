@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"/>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-oZ2eDpkIfaCzyLfVB85ib0LZ2Z+bAqWVBpTo3yiMkrY=' https://cdn.jsdelivr.net/npm/chart.js@4.4.0/ https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/; style-src 'unsafe-inline'; img-src data: blob:; connect-src https://generativelanguage.googleapis.com https://vpczthrlwnmykfpxenhf.supabase.co; frame-src data: blob:; object-src data: blob:; base-uri 'none'; form-action 'none'"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jGmEzqR1a37+frqdgN0q52v8j1GmwfiJugnafr62ocs=' https://cdn.jsdelivr.net/npm/chart.js@4.4.0/ https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/; style-src 'unsafe-inline'; img-src data: blob:; connect-src https://generativelanguage.googleapis.com https://vpczthrlwnmykfpxenhf.supabase.co; frame-src data: blob:; object-src data: blob:; base-uri 'none'; form-action 'none'"/>
 <meta name="referrer" content="no-referrer"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <meta name="color-scheme" content="light dark"/>
@@ -607,32 +607,18 @@ select.mini-input{appearance:none;-webkit-appearance:none;cursor:pointer}
     <div class="login-title">Payslip Tracker</div>
     <div class="login-sub" id="lock-sub">Locked</div>
 
-    <div id="lock-signin" style="display:none">
-      <div class="field"><input type="email" id="acct-email" placeholder="Email" autocomplete="username" autocapitalize="off" spellcheck="false"/></div>
-      <div class="field"><input type="password" id="acct-pass" placeholder="Account password" autocomplete="current-password"/></div>
-      <button class="btn-primary" id="btn-signin" type="button">Sign in</button>
-      <button class="link-btn" id="btn-signup-toggle" type="button">New here? Create your account</button>
-      <button class="link-btn" id="btn-acct-forgot" type="button">Forgot account password?</button>
-      <div class="setup-note" style="margin-top:1rem">🌏 Sign in on any phone or computer. Your payslips are still locked with your <strong>tracker passcode</strong> next, and they're encrypted with it before they leave your device, so only you can read them.</div>
-    </div>
-
-    <div id="lock-newpass" style="display:none">
-      <div class="field"><label for="acct-newpass">New account password</label><input type="password" id="acct-newpass" autocomplete="new-password" placeholder="At least 8 characters"/></div>
-      <button class="btn-primary" id="btn-newpass" type="button">Save password</button>
-    </div>
-
     <div id="lock-busy" style="display:none">
       <div class="setup-note" id="lock-busy-msg">Connecting…</div>
       <button class="btn-primary" id="btn-busy-retry" type="button" style="display:none">Try again</button>
-      <button class="link-btn" id="btn-busy-signout" type="button" style="display:none">Sign out</button>
+      <button class="link-btn" id="btn-busy-signout" type="button" style="display:none">Forget this device</button>
     </div>
 
     <div id="lock-conflict" style="display:none">
-      <div class="setup-note">⚠️ This device already has its own saved tracker, and it's different from the one in your account. Which one should you keep?</div>
-      <button class="btn-primary" id="btn-conflict-cloud" type="button">Use my account's tracker here</button>
-      <button class="btn-primary" id="btn-conflict-local" type="button" style="background:var(--fill);color:var(--text);box-shadow:none">Upload this device's tracker to my account</button>
-      <button class="link-btn" id="btn-conflict-signout" type="button">Sign out instead</button>
-      <div class="goal-sub" style="margin-top:8px">If you use your account's tracker, this device's copy is set aside here as a backup, not deleted.</div>
+      <div class="setup-note">⚠️ This device already has its own saved tracker, and it's different from your online one. Which one should you keep?</div>
+      <button class="btn-primary" id="btn-conflict-cloud" type="button">Use my online tracker here</button>
+      <button class="btn-primary" id="btn-conflict-local" type="button" style="background:var(--fill);color:var(--text);box-shadow:none">Replace my online tracker with this device's</button>
+      <button class="link-btn" id="btn-conflict-signout" type="button">Cancel</button>
+      <div class="goal-sub" style="margin-top:8px">If you use your online tracker, this device's copy is set aside here as a backup, not deleted.</div>
     </div>
 
     <div id="lock-unlock" style="display:none">
@@ -648,7 +634,6 @@ select.mini-input{appearance:none;-webkit-appearance:none;cursor:pointer}
       <div class="field"><label for="setup-pass">New passcode</label><input type="password" id="setup-pass" autocomplete="new-password" placeholder="At least 6 characters"/></div>
       <div class="field"><label for="setup-pass2">Confirm passcode</label><input type="password" id="setup-pass2" autocomplete="new-password" placeholder="Type it again"/></div>
       <button class="btn-primary" id="btn-setup" type="button">Encrypt &amp; continue</button>
-      <div class="setup-note" id="setup-cloud-note" style="display:none;margin-top:1rem">Already have payslips saved in the tracker on your Mac? Don't start fresh here: open that copy on your Mac first and sign in there, so it uploads them to your account. Then come back and sign in.</div>
     </div>
 
     <div id="lock-touch-offer" style="display:none">
@@ -968,9 +953,9 @@ select.mini-input{appearance:none;-webkit-appearance:none;cursor:pointer}
       <div class="sec-row sec-ok">🔒 Your payslips, PDFs, goals and API key are encrypted with your passcode (AES-256) before they're saved or synced. The tracker locks itself when you're away.</div>
 
       <div class="sec-section" id="sec-acct">
-        <div class="sec-title">Account &amp; sync</div>
+        <div class="sec-title">Sync between devices</div>
         <div class="sec-line"><span id="sec-acct-status"></span></div>
-        <div class="sec-line" style="justify-content:flex-end;gap:6px"><button class="btn btn-ghost" id="sec-sync-btn">Sync now</button><button class="btn btn-ghost" id="sec-signout-btn">Sign out</button></div>
+        <div class="sec-line" style="justify-content:flex-end;gap:6px"><button class="btn btn-ghost" id="sec-sync-btn">Sync now</button><button class="btn btn-ghost" id="sec-signout-btn">Forget this device</button></div>
       </div>
 
       <div class="sec-section">
@@ -1182,7 +1167,6 @@ function cloudReady(){ return typeof CLOUD!=='undefined' && CLOUD.on && !!cloudU
 function cloudErr(j, status){ var e=new Error((j&&(j.error_description||j.msg||j.message||j.error))||('Server error ('+status+')')); e.status=status; return e; }
 function cloudNotFound(e){ return !!e && (e.status===404 || (e.status===400 && /not.?found/i.test(e.message))); }
 function cloudNewId(){ return b64(crypto.getRandomValues(new Uint8Array(12))).replace(/[^A-Za-z0-9]/g,''); }
-function cloudRedirect(){ return /^https?:$/.test(location.protocol) ? '?redirect_to='+encodeURIComponent(location.origin+location.pathname) : ''; }
 
 async function cloudAuth(method, path, body, token){
   var h={ apikey:CLOUD_KEY };
@@ -1309,6 +1293,7 @@ async function cloudWipe(){
 
 // First time this device's tracker joins the account: queue every encrypted entry and PDF
 async function cloudLinkAll(){
+  if(CLOUD.loginPass){ await cloudSetLoginPass(CLOUD.loginPass); }
   var m=vaultMeta(); if(!m.id){ m.id=cloudNewId(); saveVaultMeta(m); }
   var d=cloudDirtyKeys(); d.__vault=1;
   Object.keys(LS).forEach(function(k){ if(k.indexOf('enc:')===0) d[k]=1; });
@@ -1318,7 +1303,7 @@ async function cloudLinkAll(){
     var keys=await new Promise(function(res,rej){ var q=db.transaction('pdfs').objectStore('pdfs').getAllKeys(); q.onsuccess=function(){ res(q.result||[]); }; q.onerror=function(){ rej(q.error); }; });
     var pq=cloudPdfQueue(); keys.forEach(function(k){ pq[k]='put'; }); LS.setItem('cloud_pdfq', JSON.stringify(pq));
   }catch(e){ console.warn('Couldn\'t list PDFs to upload', e); }
-  toast('☁️ Uploading your encrypted payslips to your account…');
+  toast('☁️ Uploading your encrypted payslips…');
 }
 // A new device: copy the account's encrypted tracker here, then unlock it with your passcode
 async function cloudAdopt(){
@@ -1362,10 +1347,16 @@ async function cloudSync(){
 }
 async function cloudStart(){
   if(!cloudReady()) return;
+  if((CLOUD.linkAll || CLOUD.wipeFirst) && !(CLOUD.loginPass && CLOUD.loginPass.length>=CLOUD_MIN)){
+    CLOUD.needLonger=!!CLOUD.loginPass; CLOUD.linkAll=CLOUD.wipeFirst=false;
+    CLOUD.note=CLOUD.loginPass?'Sync is off until your passcode has at least '+CLOUD_MIN+' characters. Change it below to turn sync on.':'Unlock with your passcode (not Touch ID) once to finish turning on sync.';
+    cloudClearSession(); return;
+  }
   try{
     if(CLOUD.wipeFirst){ await cloudWipe(); CLOUD.wipeFirst=false; CLOUD.linkAll=true; }
     if(CLOUD.linkAll){ CLOUD.linkAll=false; await cloudLinkAll(); }
-  }catch(e){ console.error(e); alert('Couldn\'t prepare your account for syncing: '+e.message+'\n\nLock the tracker and sign in again to retry.'); return; }
+  }catch(e){ console.error(e); CLOUD.loginPass=null; alert('Couldn\'t turn on sync: '+friendlyAuthError(e)+'\n\nLock the tracker and unlock it again to retry.'); return; }
+  CLOUD.loginPass=null;
   if(!CLOUD.started){
     CLOUD.started=true;
     document.addEventListener('visibilitychange', function(){ if(document.visibilityState==='visible') cloudSoon(0); });
@@ -1377,10 +1368,10 @@ async function cloudStart(){
 function syncAgo(t){ var s=Math.round((Date.now()-t)/1000); return s<60?'just now':Math.round(s/60)+' min ago'; }
 function renderSyncStatus(){
   var el=document.getElementById('sec-acct-status'); if(!el || !CLOUD.on) return;
-  if(!cloudUid()){ el.textContent='Signed out. Lock the tracker and sign in again to sync.'; return; }
+  if(!cloudUid()){ el.textContent=CLOUD.note||'Sync is off on this device. Lock the tracker and unlock with your passcode to turn it on.'; return; }
   var n=Object.keys(cloudDirtyKeys()).length+Object.keys(cloudPdfQueue()).length;
   var wait=n?(n+' change'+(n>1?'s':'')+' waiting to upload.'):'';
-  var s='Signed in as '+CLOUD.session.user.email+'. ';
+  var s='Sync is on. ';
   if(CLOUD.busy) s+='Syncing…';
   else if(CLOUD.error) s+=(CLOUD.offline?'Offline. ':'Sync problem: '+CLOUD.error+' ')+wait;
   else if(n) s+=wait;
@@ -1388,118 +1379,110 @@ function renderSyncStatus(){
   el.textContent=s;
 }
 
-// ── Sign-in screens ──
-var SIGNUP=false;
+// ── Passcode sign-in ──
+// No account to remember: your passcode is stretched (PBKDF2, 600,000 rounds) into the password of this
+// tracker's single private login. Only your passcode opens it, and the data itself stays encrypted with it too.
+var CLOUD_EMAIL='owner@payslip-tracker.app';
+var CLOUD_MIN=10; // the passcode is the only key online, so it has to be hard to guess
+async function cloudLoginPw(pass){
+  var base=await crypto.subtle.importKey('raw', TE.encode(pass), 'PBKDF2', false, ['deriveBits']);
+  var bits=await crypto.subtle.deriveBits({ name:'PBKDF2', salt:TE.encode('payslip-tracker login v1|'+CLOUD_URL), iterations:600000, hash:'SHA-256' }, base, 256);
+  return b64(bits).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+}
 function friendlyAuthError(e){
   var m=(e&&e.message)||'';
-  if(!e.status) return 'Couldn\'t reach the server. Check your internet connection.';
-  if(/invalid login|invalid_grant|invalid credentials/i.test(m)) return 'That email or password isn\'t right.';
-  if(/not confirmed/i.test(m)) return 'Confirm your email first: open the link we emailed you, then sign in.';
-  if(/signups? not allowed|signup.*disabled/i.test(m)) return 'New accounts are turned off for this tracker.';
-  if(/already registered|already exists/i.test(m)) return 'There\'s already an account with that email. Sign in instead.';
+  if(!e || !e.status) return 'Couldn\'t reach your online tracker. Check your internet connection.';
+  if(e.status===429 || /rate limit|too many/i.test(m)) return 'Too many tries. Wait a few minutes, then try again.';
+  if(/invalid login|invalid_grant|invalid credentials/i.test(m)) return 'That passcode isn\'t right.';
   return m;
 }
-function toggleSignup(on){
-  SIGNUP=on;
-  $('btn-signin').textContent=on?'Create account':'Sign in';
-  $('btn-signup-toggle').textContent=on?'Already have an account? Sign in':'New here? Create your account';
-  $('acct-pass').setAttribute('autocomplete', on?'new-password':'current-password');
-  $('acct-pass').placeholder=on?'Choose an account password (8+ characters)':'Account password';
-  $('lock-sub').textContent=on?'Create your account':'Sign in to your account';
-  showLockError('');
+async function cloudSignInWith(pass){ // 'ok' | 'wrong' | 'offline'
+  try{ cloudSaveSession(await cloudAuth('POST','token?grant_type=password',{ email:CLOUD_EMAIL, password:await cloudLoginPw(pass) })); return 'ok'; }
+  catch(e){ if(!e.status) return 'offline'; if(e.status===400) return 'wrong'; throw e; }
 }
-async function doSignIn(){
-  var email=$('acct-email').value.trim(), pass=$('acct-pass').value, btn=$('btn-signin');
-  if(!email || !pass){ showLockError('Enter your email and password.'); return; }
-  if(SIGNUP && pass.length<8){ showLockError('Use at least 8 characters for your account password.'); return; }
-  busy(btn,true,SIGNUP?'Creating account…':'Signing in…'); showLockError('');
-  try{
-    if(SIGNUP){
-      var j=await cloudAuth('POST','signup'+cloudRedirect(),{ email:email, password:pass });
-      if(!j.access_token){
-        busy(btn,false); $('acct-pass').value=''; toggleSignup(false);
-        $('lock-sub').textContent='✅ Account created. Open the confirmation link we emailed to '+email+', then sign in here.';
-        return;
-      }
-      cloudSaveSession(j);
-    } else {
-      cloudSaveSession(await cloudAuth('POST','token?grant_type=password',{ email:email, password:pass }));
-    }
-    $('acct-pass').value=''; busy(btn,false);
-    await cloudBoot();
-    return;
-  }catch(e){ showLockError(friendlyAuthError(e)); }
-  busy(btn,false);
+async function cloudCreateWith(pass){ // true if the online tracker didn't exist yet and now uses this passcode
+  try{ var j=await cloudAuth('POST','signup',{ email:CLOUD_EMAIL, password:await cloudLoginPw(pass) }); if(!j.access_token) return false; cloudSaveSession(j); return true; }
+  catch(e){ if(e.status) return false; throw e; }
 }
-async function doAcctForgot(){
-  var email=$('acct-email').value.trim();
-  if(!email){ showLockError('Type your email above first, then tap this again.'); $('acct-email').focus(); return; }
-  try{ await cloudAuth('POST','recover'+cloudRedirect(),{ email:email }); showLockError(''); $('lock-sub').textContent='📧 If there\'s an account for '+email+', a reset link is on its way. Open it on this device.'; }
-  catch(e){ showLockError(friendlyAuthError(e)); }
-}
-async function doNewPass(){
-  var p=$('acct-newpass').value, btn=$('btn-newpass');
-  if(p.length<8){ showLockError('Use at least 8 characters.'); return; }
-  busy(btn,true,'Saving…');
-  try{ await cloudAuth('PUT','user',{ password:p }, await cloudToken()); $('acct-newpass').value=''; busy(btn,false); toast('Account password changed'); await cloudBoot(); return; }
-  catch(e){ showLockError(friendlyAuthError(e)); }
-  busy(btn,false);
-}
-// Links in sign-up and password-reset emails come back here with the sign-in in the address (#access_token=…)
-async function cloudHandleRedirect(){
-  var h=location.hash; if(!h || h.length<2) return null;
-  var p=new URLSearchParams(h.slice(1));
-  if(!p.get('access_token') && !p.get('error')) return null;
-  history.replaceState(null, '', location.pathname+location.search);
-  if(p.get('error')) return { error:(p.get('error_description')||p.get('error')).replace(/\+/g,' ') };
-  var tok=p.get('access_token');
-  var u=await cloudAuth('GET','user',undefined,tok);
-  cloudSaveSession({ access_token:tok, refresh_token:p.get('refresh_token'), expires_in:parseInt(p.get('expires_in')||'3600',10), user:u });
-  return { type:p.get('type') };
-}
-// Decide which lock screen to show once we know what's in the account and on this device
-async function cloudBoot(){
-  if(!cloudLoadSession()){ setLockMode('signin'); return; }
-  setLockMode('busy','Connecting to your account…');
-  var row;
-  try{ row=(await (await cloudFetch(CLOUD_TABLE+'?select=v&k=eq.__vault')).json())[0]||null; }
-  catch(e){
-    if(!cloudUid() || e.status===401){ cloudClearSession(); setLockMode('signin'); showLockError('Please sign in again.'); return; }
-    if(vaultMeta()){ CLOUD.offline=true; setLockMode('unlock'); $('lock-sub').textContent='Offline: unlocking the copy saved on this device. Changes sync when you\'re back online.'; return; }
-    setLockMode('busy','Couldn\'t reach your account ('+friendlyAuthError(e)+')', true); return;
-  }
+async function cloudSetLoginPass(pass){ await cloudAuth('PUT','user',{ password:await cloudLoginPw(pass) }, await cloudToken()); }
+
+// Compare the online tracker with this device's: 'unlock', 'setup' or 'conflict'. A new device downloads it here.
+async function cloudReconcile(){
+  var row=(await (await cloudFetch(CLOUD_TABLE+'?select=v&k=eq.__vault')).json())[0]||null;
   var local=vaultMeta();
-  try{
-    if(row && row.v){
-      var cm=JSON.parse(row.v);
-      if(!local){ setLockMode('busy','Downloading your encrypted tracker…'); await cloudAdopt(); setLockMode('unlock'); return; }
-      if(local.id && local.id===cm.id){
-        if(!cloudDirtyKeys().__vault) await cloudApply('__vault', row.v); // passcode may have been changed on another device
-        setLockMode('unlock'); return;
-      }
-      setLockMode('conflict'); return;
-    }
-  }catch(e){ setLockMode('busy','Couldn\'t download your tracker ('+friendlyAuthError(e)+')', true); return; }
-  CLOUD.linkAll=true; // the account is empty: this device's tracker becomes the account's
-  setLockMode(local?'unlock':'setup');
+  if(row && row.v){
+    var cm=JSON.parse(row.v);
+    if(!local){ setLockMode('busy','Downloading your encrypted payslips…'); await cloudAdopt(); return 'unlock'; }
+    if(local.id && local.id===cm.id){ if(!cloudDirtyKeys().__vault) await cloudApply('__vault', row.v); return 'unlock'; } // passcode may have changed elsewhere
+    return 'conflict';
+  }
+  CLOUD.linkAll=true; // nothing online yet: this device's tracker becomes the online one
+  return local?'unlock':'setup';
+}
+// A remembered device checks for changes before asking for the passcode
+async function cloudBoot(){
+  if(!cloudLoadSession()){ setLockMode('unlock'); return; }
+  setLockMode('busy','Connecting…');
+  try{ setLockMode(await cloudReconcile()); }
+  catch(e){
+    if(!cloudUid() || e.status===401){ cloudClearSession(); setLockMode('unlock'); return; }
+    if(vaultMeta()){ CLOUD.offline=true; setLockMode('unlock'); $('lock-sub').textContent='Offline: unlocking the copy saved on this device. Changes sync when you\'re back online.'; return; }
+    setLockMode('busy','Couldn\'t reach your online tracker ('+friendlyAuthError(e)+')', true);
+  }
 }
 async function bootLock(){
   if(!CLOUD.on){ setLockMode(vaultMeta()?'unlock':'setup'); return; }
-  try{
-    var red=await cloudHandleRedirect();
-    if(red && red.error){ setLockMode('signin'); showLockError(red.error); return; }
-    if(red && red.type==='recovery'){ setLockMode('newpass'); return; }
-  }catch(e){ setLockMode('signin'); showLockError('That link didn\'t work: '+friendlyAuthError(e)); return; }
   await cloudBoot();
 }
+// This device's tracker is open but not connected: sign in with the passcode, or create the online tracker with it
+async function cloudConnect(pass, signIn){
+  if(pass.length<CLOUD_MIN){ CLOUD.needLonger=true; CLOUD.note='Sync is off until your passcode has at least '+CLOUD_MIN+' characters. Change it below to turn sync on.'; return false; }
+  var r=signIn||await cloudSignInWith(pass);
+  if(r==='offline'){ CLOUD.offline=true; CLOUD.note='Offline: sync turns on the next time you unlock while online.'; return false; }
+  if(r==='wrong' && !(await cloudCreateWith(pass))){ CLOUD.note='Sync is paused: your online tracker uses a different passcode. If you changed it on another device, lock and unlock with the new one.'; return false; }
+  if(await cloudReconcile()==='conflict'){ cloudClearSession(); CLOUD.note='Sync is paused: a different tracker is already online. Lock and unlock with your passcode to choose which one to keep.'; return false; }
+  CLOUD.needLonger=false; CLOUD.note=''; CLOUD.loginPass=pass;
+  return true;
+}
+async function cloudUnlockPass(pass){
+  if(cloudUid()){ // remembered device
+    if(CLOUD.linkAll || CLOUD.wipeFirst) CLOUD.loginPass=pass;
+    await unlockWithPasscode(pass); enterApp(); return;
+  }
+  var r=await cloudSignInWith(pass);
+  if(r==='ok'){
+    var mode=await cloudReconcile();
+    if(mode==='conflict'){ CLOUD.pendingPass=pass; setLockMode('conflict'); return; }
+    CLOUD.loginPass=pass;
+    if(mode==='setup'){ await setupVault(pass); enterApp(); return; } // online tracker was reset and nothing is saved here
+    await unlockWithPasscode(pass); enterApp(); return;
+  }
+  if(vaultMeta()){
+    await unlockWithPasscode(pass); // a wrong passcode stops here
+    if(r==='offline') CLOUD.offline=true; else await cloudConnect(pass, r);
+    enterApp(); return;
+  }
+  if(r==='offline') throw new Error('Couldn\'t reach your online tracker. Check your internet connection.');
+  // Nothing saved here and no online tracker opens with this passcode
+  var st={}; try{ st=await cloudAuth('GET','settings'); }catch(e){}
+  if(st.disable_signup || pass.length<CLOUD_MIN || !confirm('No saved payslips match that passcode.\n\nIf you already use the tracker on another device, press Cancel and check the passcode.\n\nPress OK only to start a brand-new, empty tracker with this passcode.')) throw new Error('That passcode isn\'t right.');
+  if(!(await cloudCreateWith(pass))) throw new Error('That passcode isn\'t right.');
+  await cloudReconcile(); CLOUD.loginPass=pass;
+  await setupVault(pass); enterApp();
+}
 async function doConflict(useCloud){
+  var pass=CLOUD.pendingPass; CLOUD.pendingPass=null;
   if(useCloud){
-    if(!confirm('Use your account\'s tracker on this device?\n\nThis device\'s own copy is set aside as a backup, not deleted.')) return;
-    try{ setLockMode('busy','Downloading your encrypted tracker…'); cloudBackupLocal(); await cloudAdopt(); setLockMode('unlock'); }
-    catch(e){ setLockMode('busy','Couldn\'t download your tracker ('+friendlyAuthError(e)+')', true); }
+    if(!confirm('Use your online tracker on this device?\n\nThis device\'s own copy is set aside as a backup, not deleted.')) return;
+    try{ setLockMode('busy','Downloading your encrypted payslips…'); cloudBackupLocal(); await cloudAdopt(); }
+    catch(e){ setLockMode('busy','Couldn\'t download your payslips ('+friendlyAuthError(e)+')', true); return; }
+    if(pass){ try{ await unlockWithPasscode(pass); enterApp(); return; }catch(e){} }
+    setLockMode('unlock');
   } else {
-    if(!confirm('Replace the tracker in your account with this device\'s?\n\nYour other devices will switch to this copy. The account\'s current copy is removed once you unlock with this device\'s passcode.')) return;
-    CLOUD.wipeFirst=true; setLockMode('unlock');
+    if(!confirm('Replace your online tracker with this device\'s?\n\nYour other devices will switch to this copy, and the online one is removed.')) return;
+    CLOUD.wipeFirst=true;
+    if(pass){ try{ CLOUD.loginPass=pass; await unlockWithPasscode(pass); enterApp(); return; }catch(e){} }
+    setLockMode('unlock'); showLockError(pass?'This device\'s tracker uses a different passcode. Enter that one to continue.':'');
   }
 }
 function wipeLocalTracker(){
@@ -1508,8 +1491,8 @@ function wipeLocalTracker(){
   try{ indexedDB.deleteDatabase('payslip-pdfs'); }catch(e){}
 }
 async function doSignOut(){
-  if(!confirm('Sign out of your account on this device?')) return;
-  var wipe=confirm('Also remove the tracker\'s saved copy from this device?\n\nA good idea on a shared or borrowed computer. Everything stays in your account.\n\nOK = remove it   ·   Cancel = keep it here');
+  if(!confirm('Forget this device?\n\nIt stops syncing until you unlock it with your passcode again.')) return;
+  var wipe=confirm('Also remove the payslips saved on this device?\n\nA good idea on a shared or borrowed computer. Your online tracker keeps everything.\n\nOK = remove them   ·   Cancel = keep them here');
   if(wipe){
     try{ await cloudSync(); }catch(e){}
     var n=Object.keys(cloudDirtyKeys()).length+Object.keys(cloudPdfQueue()).length;
@@ -1532,36 +1515,27 @@ async function lockNow(){
 }
 function showLockError(msg){ var e=$('login-error'); e.textContent=msg; e.style.display=msg?'block':'none'; }
 function setLockMode(mode, msg, canRetry){
-  ['lock-signin','lock-newpass','lock-busy','lock-conflict','lock-unlock','lock-setup','lock-touch-offer'].forEach(function(id){ $(id).style.display='none'; });
+  ['lock-busy','lock-conflict','lock-unlock','lock-setup','lock-touch-offer'].forEach(function(id){ $(id).style.display='none'; });
   showLockError('');
   var m=vaultMeta();
-  if(mode==='signin'){
-    toggleSignup(SIGNUP);
-    $('lock-signin').style.display='block';
-    setTimeout(function(){ ($('acct-email').value?$('acct-pass'):$('acct-email')).focus(); },50);
-  } else if(mode==='newpass'){
-    $('lock-sub').textContent='Choose a new password for your account.';
-    $('lock-newpass').style.display='block';
-    setTimeout(function(){ $('acct-newpass').focus(); },50);
-  } else if(mode==='busy'){
+  if(mode==='busy'){
     $('lock-sub').textContent=canRetry?'Something went wrong':'One moment…';
     $('lock-busy-msg').textContent=msg||'Connecting…';
     $('btn-busy-retry').style.display=canRetry?'':'none';
     $('btn-busy-signout').style.display=canRetry?'':'none';
     $('lock-busy').style.display='block';
   } else if(mode==='conflict'){
-    $('lock-sub').textContent='Signed in as '+CLOUD.session.user.email;
+    $('lock-sub').textContent='Choose which tracker to keep';
     $('lock-conflict').style.display='block';
   } else if(mode==='unlock'){
-    $('lock-sub').textContent=cloudReady()?('Signed in as '+CLOUD.session.user.email+'. Enter your tracker passcode.'):'Locked — your payslips are encrypted on this device.';
+    $('lock-sub').textContent=!m&&CLOUD.on?'Enter your tracker passcode. Your payslips download, still encrypted, and open here.':'Locked — your payslips are encrypted.';
     $('lock-unlock').style.display='block';
     var hasTouch=!!(m&&m.touch&&touchAvailable());
     $('btn-touch').style.display=hasTouch?'':'none';
     $('lock-or').style.display=hasTouch?'':'none';
     setTimeout(function(){ $('lock-pass').focus(); },50);
   } else if(mode==='setup'){
-    $('lock-sub').textContent=cloudReady()?'Choose a tracker passcode. Your payslips are encrypted with it before they\'re saved or uploaded.':'Choose a passcode to encrypt your payslips on this device.';
-    $('setup-cloud-note').style.display=cloudReady()?'block':'none';
+    $('lock-sub').textContent=CLOUD.on?'Choose a tracker passcode. It opens your payslips on any device and encrypts them before they\'re saved or uploaded.':'Choose a passcode to encrypt your payslips on this device.';
     $('lock-setup').style.display='block';
     setTimeout(function(){ $('setup-pass').focus(); },50);
   } else if(mode==='touch'){
@@ -1578,22 +1552,25 @@ function enterApp(){
   refreshViews();
   migratePdfs().then(function(n){ if(n) renderDashboard(); }).finally(syncInit);
   cloudStart();
+  if(CLOUD.needLonger) setTimeout(function(){ openSecurity(); secMsg(CLOUD.note, true); $('sec-cur').focus(); }, 400);
+  else if(CLOUD.note) toast(CLOUD.note);
 }
 async function doUnlockPass(){
   var pass=$('lock-pass').value, btn=$('btn-unlock');
   if(!pass){ showLockError('Enter your passcode.'); return; }
   busy(btn,true,'Unlocking…'); showLockError('');
-  try{ await unlockWithPasscode(pass); $('lock-pass').value=''; enterApp(); }
-  catch(e){ showLockError(e.message||'Couldn\'t unlock.'); $('lock-pass').select(); }
+  try{ if(CLOUD.on) await cloudUnlockPass(pass); else { await unlockWithPasscode(pass); enterApp(); } $('lock-pass').value=''; }
+  catch(e){ showLockError(e.status?friendlyAuthError(e):(e.message||'Couldn\'t unlock.')); $('lock-pass').select(); }
   busy(btn,false);
 }
 async function doUnlockTouch(){
   var btn=$('btn-touch'); busy(btn,true,'Waiting for Touch ID…'); showLockError('');
-  try{ await unlockWithTouchId(); enterApp(); }
+  try{ await unlockWithTouchId(); if(CLOUD.on && !cloudUid()) CLOUD.note='Sync is off on this device until you unlock it with your passcode once.'; enterApp(); }
   catch(e){ showLockError(e.name==='NotAllowedError'?'Touch ID was cancelled — try again or use your passcode.':(e.message||'Touch ID didn\'t work — use your passcode.')); }
   busy(btn,false);
 }
 function passcodeProblem(p, p2){
+  if(CLOUD.on && p.length<CLOUD_MIN) return 'Use at least '+CLOUD_MIN+' characters. Your passcode is also what opens your payslips on other devices.';
   if(p.length<6) return 'Use at least 6 characters.';
   if(/^(\d)\1+$/.test(p) || ['123456','1234567','12345678','password','payslips','qwerty'].indexOf(p.toLowerCase())>=0) return 'That passcode is too easy to guess.';
   if(p!==p2) return 'The two passcodes don\'t match.';
@@ -1604,6 +1581,7 @@ async function doSetup(){
   var prob=passcodeProblem(p,p2); if(prob){ showLockError(prob); return; }
   busy(btn,true,'Encrypting your payslips…'); showLockError('');
   try{
+    if(CLOUD.on) CLOUD.loginPass=p;
     await setupVault(p);
     $('setup-pass').value=''; $('setup-pass2').value='';
     if(touchAvailable()) setLockMode('touch'); else enterApp();
@@ -1617,11 +1595,11 @@ async function doEnrolFromOffer(){
   busy(btn,false);
 }
 async function doForgot(){
-  var ok=prompt('Forgot your passcode? Your encrypted payslips can\'t be recovered without it.\n\nYou can start again: this wipes the tracker\'s saved payslips, jobs, goals and API key on this device'+(cloudReady()?' AND in your account (every device)':'')+'. Your PDFs on the Desktop are untouched, so you can re-import them from your connected folders.\n\nType RESET to wipe and start again.');
+  var ok=prompt('Forgot your passcode? Your encrypted payslips can\'t be recovered without it.\n\nYou can start again: this wipes the tracker\'s saved payslips, jobs, goals and API key on this device'+(cloudReady()?' AND online (every device)':'')+(CLOUD.on&&!cloudUid()?'. Note: this device isn\'t connected, so your online tracker can only be reset from a device where sync is on':'')+'. Your PDFs on the Desktop are untouched, so you can re-import them from your connected folders.\n\nType RESET to wipe and start again.');
   if(ok!=='RESET') return;
   if(cloudReady()){
     try{ await cloudWipe(); }
-    catch(e){ alert('Couldn\'t clear the tracker in your account ('+friendlyAuthError(e)+'). Nothing was wiped. Try again when you\'re online.'); return; }
+    catch(e){ alert('Couldn\'t clear your online tracker ('+friendlyAuthError(e)+'). Nothing was wiped. Try again when you\'re online.'); return; }
   }
   Object.keys(LS).forEach(function(k){ if(k.indexOf('enc:')===0 || k.indexOf('cloud_dirty')===0 || k.indexOf('cloud_pdfq')===0 || k.indexOf('cloud_pulled')===0) LS.removeItem(k); });
   PROTECTED.forEach(function(k){ LS.removeItem(k); });
@@ -1636,6 +1614,7 @@ function closeSecurity(){ $('sec-modal').classList.remove('open'); ['sec-cur','s
 function renderSecurity(){
   var m=vaultMeta()||{}, key=SS.getItem('gemini_key')||'';
   $('sec-acct').style.display=CLOUD.on?'':'none'; renderSyncStatus();
+  $('sec-sync-btn').style.display=$('sec-signout-btn').style.display=cloudUid()?'':'none';
   $('sec-touch-status').textContent=m.touch?'On — unlock with your fingerprint.':(touchAvailable()?'Off':'Not available in this browser');
   $('sec-touch-btn').textContent=m.touch?'Turn off':'Set up Touch ID';
   $('sec-touch-btn').disabled=!m.touch && !touchAvailable();
@@ -1648,8 +1627,15 @@ async function secChangePass(){
   var m=vaultMeta();
   try{ await unwrapDek(await passKek(cur, unb64(m.pass.salt), m.pass.iter), m.pass.w); }catch(e){ secMsg('Your current passcode isn\'t right.', true); return; }
   var prob=passcodeProblem(p,p2); if(prob){ secMsg(prob, true); return; }
+  if(cloudReady()){ try{ await cloudSetLoginPass(p); }catch(e){ secMsg('Couldn\'t update your online tracker ('+friendlyAuthError(e)+'), so your passcode wasn\'t changed. Try again when you\'re online.', true); return; } }
   m.pass=await passcodeEntry(p); saveVaultMeta(m);
   ['sec-cur','sec-new','sec-new2'].forEach(function(id){ $(id).value=''; });
+  if(CLOUD.on && !cloudUid()){
+    secMsg('Passcode changed. Turning on sync…');
+    try{ if(await cloudConnect(p)){ cloudStart(); renderSecurity(); secMsg('Passcode changed, and sync is on.'); } else secMsg('Passcode changed. '+CLOUD.note, true); }
+    catch(e){ secMsg('Passcode changed, but sync couldn\'t start: '+friendlyAuthError(e), true); }
+    renderSyncStatus(); return;
+  }
   secMsg('Passcode changed.');
 }
 async function secTouch(){
@@ -3934,18 +3920,11 @@ setInterval(renderTaxCountdowns, 30000);
 document.addEventListener('DOMContentLoaded', function(){
   // Login
   bootLock();
-  $('btn-signin').addEventListener('click', doSignIn);
-  $('acct-pass').addEventListener('keydown', function(e){ if(e.key==='Enter') doSignIn(); });
-  $('acct-email').addEventListener('keydown', function(e){ if(e.key==='Enter') $('acct-pass').focus(); });
-  $('btn-signup-toggle').addEventListener('click', function(){ toggleSignup(!SIGNUP); });
-  $('btn-acct-forgot').addEventListener('click', doAcctForgot);
-  $('btn-newpass').addEventListener('click', doNewPass);
-  $('acct-newpass').addEventListener('keydown', function(e){ if(e.key==='Enter') doNewPass(); });
   $('btn-busy-retry').addEventListener('click', cloudBoot);
-  $('btn-busy-signout').addEventListener('click', function(){ cloudClearSession(); setLockMode('signin'); });
+  $('btn-busy-signout').addEventListener('click', function(){ cloudClearSession(); setLockMode('unlock'); });
   $('btn-conflict-cloud').addEventListener('click', function(){ doConflict(true); });
   $('btn-conflict-local').addEventListener('click', function(){ doConflict(false); });
-  $('btn-conflict-signout').addEventListener('click', function(){ cloudClearSession(); setLockMode('signin'); });
+  $('btn-conflict-signout').addEventListener('click', function(){ CLOUD.pendingPass=null; cloudClearSession(); setLockMode('unlock'); });
   $('sec-sync-btn').addEventListener('click', function(){ cloudSync(); });
   $('sec-signout-btn').addEventListener('click', doSignOut);
   $('btn-unlock').addEventListener('click', doUnlockPass);
