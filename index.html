@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"/>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jGmEzqR1a37+frqdgN0q52v8j1GmwfiJugnafr62ocs=' https://cdn.jsdelivr.net/npm/chart.js@4.4.0/ https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/; style-src 'unsafe-inline'; img-src data: blob:; connect-src https://generativelanguage.googleapis.com https://vpczthrlwnmykfpxenhf.supabase.co; frame-src data: blob:; object-src data: blob:; base-uri 'none'; form-action 'none'"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-hjnccVzj6J+v96roYxXSMGin+IbidM8JrbN3g0dTsL8=' https://cdn.jsdelivr.net/npm/chart.js@4.4.0/ https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/; style-src 'unsafe-inline'; img-src data: blob:; connect-src https://generativelanguage.googleapis.com https://vpczthrlwnmykfpxenhf.supabase.co; frame-src data: blob:; object-src data: blob:; base-uri 'none'; form-action 'none'"/>
 <meta name="referrer" content="no-referrer"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <meta name="color-scheme" content="light dark"/>
@@ -1164,7 +1164,7 @@ function cloudSaveSession(j){
 function cloudClearSession(){ CLOUD.session=null; LS.removeItem('cloud_session'); }
 function cloudUid(){ return CLOUD.session&&CLOUD.session.user&&CLOUD.session.user.id; }
 function cloudReady(){ return typeof CLOUD!=='undefined' && CLOUD.on && !!cloudUid(); }
-function cloudErr(j, status){ var e=new Error((j&&(j.error_description||j.msg||j.message||j.error))||('Server error ('+status+')')); e.status=status; return e; }
+function cloudErr(j, status){ var e=new Error((j&&(j.error_description||j.msg||j.message||j.error))||('Server error ('+status+')')); e.status=status; e.code=j&&j.error_code; return e; }
 function cloudNotFound(e){ return !!e && (e.status===404 || (e.status===400 && /not.?found/i.test(e.message))); }
 function cloudNewId(){ return b64(crypto.getRandomValues(new Uint8Array(12))).replace(/[^A-Za-z0-9]/g,''); }
 
@@ -1404,7 +1404,10 @@ async function cloudCreateWith(pass){ // true if the online tracker didn't exist
   try{ var j=await cloudAuth('POST','signup',{ email:CLOUD_EMAIL, password:await cloudLoginPw(pass) }); if(!j.access_token) return false; cloudSaveSession(j); return true; }
   catch(e){ if(e.status) return false; throw e; }
 }
-async function cloudSetLoginPass(pass){ await cloudAuth('PUT','user',{ password:await cloudLoginPw(pass) }, await cloudToken()); }
+async function cloudSetLoginPass(pass){
+  try{ await cloudAuth('PUT','user',{ password:await cloudLoginPw(pass) }, await cloudToken()); }
+  catch(e){ if(e.code==='same_password' || /different from the old/i.test(e.message)) return; throw e; } // already set to this passcode
+}
 
 // Compare the online tracker with this device's: 'unlock', 'setup' or 'conflict'. A new device downloads it here.
 async function cloudReconcile(){
