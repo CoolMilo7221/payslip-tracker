@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"/>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-U3IbAdWVvYRGRUrlvn4hx/s0Tjm70l72vV2E3xRKrpQ=' https://cdn.jsdelivr.net/npm/chart.js@4.4.0/ https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/; style-src 'unsafe-inline'; img-src data: blob:; connect-src https://generativelanguage.googleapis.com; frame-src data: blob:; object-src data: blob:; base-uri 'none'; form-action 'none'"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-oZ2eDpkIfaCzyLfVB85ib0LZ2Z+bAqWVBpTo3yiMkrY=' https://cdn.jsdelivr.net/npm/chart.js@4.4.0/ https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/; style-src 'unsafe-inline'; img-src data: blob:; connect-src https://generativelanguage.googleapis.com https://vpczthrlwnmykfpxenhf.supabase.co; frame-src data: blob:; object-src data: blob:; base-uri 'none'; form-action 'none'"/>
 <meta name="referrer" content="no-referrer"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <meta name="color-scheme" content="light dark"/>
@@ -1165,8 +1165,8 @@ async function encryptStoredPdfs(){
 // is ever uploaded (the enc:* entries, the passcode-wrapped vault key and encrypted PDFs), so the server
 // can't read your payslips: your tracker passcode is still needed to open them on every device.
 // After changing anything in this <script>, run:  node tools/finalize.mjs
-var CLOUD_URL='';   // Supabase Project URL, e.g. https://abcdefghijkl.supabase.co
-var CLOUD_KEY='';   // Supabase "anon public" (publishable) key. Safe in a public page: row-level security guards the data.
+var CLOUD_URL='https://vpczthrlwnmykfpxenhf.supabase.co';   // Supabase Project URL, e.g. https://abcdefghijkl.supabase.co
+var CLOUD_KEY='sb_publishable_BhjdA7spV4upAOZCb0pdFQ_D4GzR_WM';   // Supabase publishable key. Safe in a public page: row-level security guards the data.
 var CLOUD={ on:!!(CLOUD_URL&&CLOUD_KEY), session:null, linkAll:false, wipeFirst:false, offline:false, timer:null, busy:null, again:false, lastSync:0, error:'', started:false };
 var CLOUD_TABLE='/rest/v1/vault_items';
 
