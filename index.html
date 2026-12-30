@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"/>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-dzFdYSFs97NfXrziyPr2Zru5gDR78RzrDRusAKRpolk=' https://cdn.jsdelivr.net/npm/chart.js@4.4.0/ https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/; style-src 'unsafe-inline'; img-src data: blob:; connect-src https://generativelanguage.googleapis.com; frame-src data: blob:; object-src data: blob:; base-uri 'none'; form-action 'none'"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-U3IbAdWVvYRGRUrlvn4hx/s0Tjm70l72vV2E3xRKrpQ=' https://cdn.jsdelivr.net/npm/chart.js@4.4.0/ https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/; style-src 'unsafe-inline'; img-src data: blob:; connect-src https://generativelanguage.googleapis.com; frame-src data: blob:; object-src data: blob:; base-uri 'none'; form-action 'none'"/>
 <meta name="referrer" content="no-referrer"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <meta name="color-scheme" content="light dark"/>
@@ -569,6 +569,25 @@ select.mini-input{appearance:none;-webkit-appearance:none;cursor:pointer}
 .ret-total{display:flex;justify-content:space-between;font-size:14px;padding:6px 4px 0}
 .copy-btn{border:none;background:var(--accent-soft);color:var(--accent);font-size:11px;font-weight:700;border-radius:999px;padding:3px 10px;cursor:pointer}
 .copy-btn:hover{filter:brightness(1.05)}
+.ret-archive{display:flex;align-items:center;gap:14px;margin-top:12px;flex-wrap:wrap;border:1.5px solid var(--accent-soft)}
+.ret-archive.done{border-color:var(--green-soft)}
+.ret-archive-icon{font-size:30px}
+.ret-archive-text{flex:1;min-width:220px;font-size:14px}
+.ret-archive-text .goal-sub{margin-top:3px;line-height:1.45}
+.ret-countdown{padding:18px 20px;margin-bottom:12px;text-align:center;background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 14%,var(--glass)),color-mix(in srgb,#af52de 12%,var(--glass)))}
+.cd-head{font-size:13px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:.06em}
+.cd-units{display:flex;justify-content:center;gap:12px;margin:10px 0 8px}
+.cd-unit{min-width:92px;padding:10px 12px;border-radius:16px;background:var(--glass-strong);box-shadow:var(--shadow)}
+.cd-unit b{display:block;font-size:40px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1.05}
+.cd-unit span{font-size:12px;font-weight:600;color:var(--text2)}
+.cd-sub{font-size:13px;color:var(--text2);max-width:560px;margin:0 auto;line-height:1.45}
+.cd-mini{display:flex;align-items:center;gap:12px;width:100%;margin-top:12px;padding:12px 16px;border:none;cursor:pointer;text-align:left;font:inherit;color:inherit;transition:transform .15s}
+.cd-mini:hover{transform:translateY(-1px)}
+.cd-mini-icon{font-size:22px}
+.cd-mini-text{flex:1;font-size:14px;color:var(--text2)}
+.cd-mini-text strong{color:var(--text);font-variant-numeric:tabular-nums;margin-right:4px}
+.cd-mini-go{font-size:22px;color:var(--text3)}
+@media(max-width:480px){ .cd-unit{min-width:76px;padding:8px} .cd-unit b{font-size:32px} }
 .tscroll{overflow-x:auto;max-width:100%}
 .ret-main{min-width:0;max-width:100%}
 @media(max-width:760px){ .ret-est{grid-template-columns:1fr} .ret-step{padding:14px 12px;gap:10px} .tax-table{font-size:12px} .tax-table td,.tax-table th{padding:8px 6px} }
@@ -588,6 +607,34 @@ select.mini-input{appearance:none;-webkit-appearance:none;cursor:pointer}
     <div class="login-title">Payslip Tracker</div>
     <div class="login-sub" id="lock-sub">Locked</div>
 
+    <div id="lock-signin" style="display:none">
+      <div class="field"><input type="email" id="acct-email" placeholder="Email" autocomplete="username" autocapitalize="off" spellcheck="false"/></div>
+      <div class="field"><input type="password" id="acct-pass" placeholder="Account password" autocomplete="current-password"/></div>
+      <button class="btn-primary" id="btn-signin" type="button">Sign in</button>
+      <button class="link-btn" id="btn-signup-toggle" type="button">New here? Create your account</button>
+      <button class="link-btn" id="btn-acct-forgot" type="button">Forgot account password?</button>
+      <div class="setup-note" style="margin-top:1rem">🌏 Sign in on any phone or computer. Your payslips are still locked with your <strong>tracker passcode</strong> next, and they're encrypted with it before they leave your device, so only you can read them.</div>
+    </div>
+
+    <div id="lock-newpass" style="display:none">
+      <div class="field"><label for="acct-newpass">New account password</label><input type="password" id="acct-newpass" autocomplete="new-password" placeholder="At least 8 characters"/></div>
+      <button class="btn-primary" id="btn-newpass" type="button">Save password</button>
+    </div>
+
+    <div id="lock-busy" style="display:none">
+      <div class="setup-note" id="lock-busy-msg">Connecting…</div>
+      <button class="btn-primary" id="btn-busy-retry" type="button" style="display:none">Try again</button>
+      <button class="link-btn" id="btn-busy-signout" type="button" style="display:none">Sign out</button>
+    </div>
+
+    <div id="lock-conflict" style="display:none">
+      <div class="setup-note">⚠️ This device already has its own saved tracker, and it's different from the one in your account. Which one should you keep?</div>
+      <button class="btn-primary" id="btn-conflict-cloud" type="button">Use my account's tracker here</button>
+      <button class="btn-primary" id="btn-conflict-local" type="button" style="background:var(--fill);color:var(--text);box-shadow:none">Upload this device's tracker to my account</button>
+      <button class="link-btn" id="btn-conflict-signout" type="button">Sign out instead</button>
+      <div class="goal-sub" style="margin-top:8px">If you use your account's tracker, this device's copy is set aside here as a backup, not deleted.</div>
+    </div>
+
     <div id="lock-unlock" style="display:none">
       <button class="btn-primary touch-btn" id="btn-touch" type="button"><svg viewBox="0 0 24 24"><path d="M12 11c0 3.5-.5 6-1.5 8"/><path d="M8.5 7.5A5 5 0 0 1 17 11c0 2.5-.3 4.7-.9 6.5"/><path d="M5.6 9.5A8 8 0 0 1 19.8 8"/><path d="M5 13.5c.3-1 .4-1.9.4-2.5"/><path d="M8 11a4 4 0 0 1 .3-1.5"/><path d="M14.5 11c0 2.6-.3 4.9-1 7"/><path d="M20 11.5c0 1.5-.1 3-.4 4.3"/></svg>Unlock with Touch ID</button>
       <div class="or" id="lock-or">or use your passcode</div>
@@ -597,10 +644,11 @@ select.mini-input{appearance:none;-webkit-appearance:none;cursor:pointer}
     </div>
 
     <div id="lock-setup" style="display:none">
-      <div class="setup-note">🔐 Your payslips, PDFs and Gemini key will be <strong>encrypted</strong> on this Mac. Only your passcode (or Touch ID, next step) can unlock them.<br><br><strong>Don't forget it</strong> — it can't be reset without wiping the tracker. Your PDFs on the Desktop stay safe either way.</div>
+      <div class="setup-note">🔐 Your payslips, PDFs and Gemini key will be <strong>encrypted</strong> with this passcode. Only your passcode (or Touch ID, next step) can unlock them.<br><br><strong>Don't forget it</strong> — it can't be reset without wiping the tracker. Your PDFs on the Desktop stay safe either way.</div>
       <div class="field"><label for="setup-pass">New passcode</label><input type="password" id="setup-pass" autocomplete="new-password" placeholder="At least 6 characters"/></div>
       <div class="field"><label for="setup-pass2">Confirm passcode</label><input type="password" id="setup-pass2" autocomplete="new-password" placeholder="Type it again"/></div>
       <button class="btn-primary" id="btn-setup" type="button">Encrypt &amp; continue</button>
+      <div class="setup-note" id="setup-cloud-note" style="display:none;margin-top:1rem">Already have payslips saved in the tracker on your Mac? Don't start fresh here: open that copy on your Mac first and sign in there, so it uploads them to your account. Then come back and sign in.</div>
     </div>
 
     <div id="lock-touch-offer" style="display:none">
@@ -658,6 +706,7 @@ select.mini-input{appearance:none;-webkit-appearance:none;cursor:pointer}
       <div class="stats-grid" id="stats-grid"></div>
       <div class="overview-goals" id="overview-goals"></div>
       <div id="wrapped-slot"></div>
+      <div id="taxcd-slot"></div>
 
       <div class="section-head"><div class="section-title">Your jobs</div><div class="section-actions"><button class="btn btn-ghost" data-goto="jobs">Manage jobs</button></div></div>
       <div class="jobs-grid" id="jobs-grid"></div>
@@ -916,7 +965,13 @@ select.mini-input{appearance:none;-webkit-appearance:none;cursor:pointer}
       <button class="modal-close" id="sec-close" aria-label="Close"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
     </div>
     <div class="modal-body sec-body">
-      <div class="sec-row sec-ok">🔒 Your payslips, PDFs, goals and API key are encrypted on this device (AES-256). The tracker locks itself when you're away.</div>
+      <div class="sec-row sec-ok">🔒 Your payslips, PDFs, goals and API key are encrypted with your passcode (AES-256) before they're saved or synced. The tracker locks itself when you're away.</div>
+
+      <div class="sec-section" id="sec-acct">
+        <div class="sec-title">Account &amp; sync</div>
+        <div class="sec-line"><span id="sec-acct-status"></span></div>
+        <div class="sec-line" style="justify-content:flex-end;gap:6px"><button class="btn btn-ghost" id="sec-sync-btn">Sync now</button><button class="btn btn-ghost" id="sec-signout-btn">Sign out</button></div>
+      </div>
 
       <div class="sec-section">
         <div class="sec-title">Touch ID</div>
@@ -982,7 +1037,7 @@ var SS={
   },
   removeItem:function(k){
     if(PROTECTED.indexOf(k)<0) return LS.removeItem(k);
-    delete VAULT.cache[k]; LS.removeItem('enc:'+k);
+    delete VAULT.cache[k]; LS.removeItem('enc:'+k); cloudMark('enc:'+k);
   }
 };
 var TE=new TextEncoder(), TD=new TextDecoder();
@@ -996,13 +1051,13 @@ var _storageWarned=false;
 function persistEnc(k, v){
   VAULT.pending=VAULT.pending.then(async function(){
     if(!VAULT.key) return;
-    try{ LS.setItem('enc:'+k, await encStr(v)); }
+    try{ LS.setItem('enc:'+k, await encStr(v)); cloudMark('enc:'+k); }
     catch(e){ console.error('Encrypted save failed', e); if(!_storageWarned){ _storageWarned=true; alert('Couldn\'t save your changes — browser storage may be full.'); } }
   });
   return VAULT.pending;
 }
 function vaultMeta(){ try{ return JSON.parse(LS.getItem('vault')||'null'); }catch(e){ return null; } }
-function saveVaultMeta(m){ LS.setItem('vault', JSON.stringify(m)); VAULT.meta=m; }
+function saveVaultMeta(m){ LS.setItem('vault', JSON.stringify(m)); VAULT.meta=m; cloudMark('__vault'); }
 
 async function passKek(pass, salt, iter){
   var base=await crypto.subtle.importKey('raw', TE.encode(pass), 'PBKDF2', false, ['deriveKey']);
@@ -1105,28 +1160,408 @@ async function encryptStoredPdfs(){
   }catch(e){ console.warn('PDF encryption pass failed', e); }
 }
 
+// ══ ACCOUNT & CLOUD SYNC ══
+// Sign in from any device with your Supabase account. Only data that is already encrypted on this device
+// is ever uploaded (the enc:* entries, the passcode-wrapped vault key and encrypted PDFs), so the server
+// can't read your payslips: your tracker passcode is still needed to open them on every device.
+// After changing anything in this <script>, run:  node tools/finalize.mjs
+var CLOUD_URL='';   // Supabase Project URL, e.g. https://abcdefghijkl.supabase.co
+var CLOUD_KEY='';   // Supabase "anon public" (publishable) key. Safe in a public page: row-level security guards the data.
+var CLOUD={ on:!!(CLOUD_URL&&CLOUD_KEY), session:null, linkAll:false, wipeFirst:false, offline:false, timer:null, busy:null, again:false, lastSync:0, error:'', started:false };
+var CLOUD_TABLE='/rest/v1/vault_items';
+
+function cloudLoadSession(){ try{ CLOUD.session=JSON.parse(LS.getItem('cloud_session')||'null'); }catch(e){ CLOUD.session=null; } return CLOUD.session; }
+function cloudSaveSession(j){
+  var u=j.user||(CLOUD.session&&CLOUD.session.user)||{};
+  CLOUD.session={ access_token:j.access_token, refresh_token:j.refresh_token, expires_at:Date.now()+((j.expires_in||3600)*1000), user:{ id:u.id, email:u.email } };
+  LS.setItem('cloud_session', JSON.stringify(CLOUD.session));
+}
+function cloudClearSession(){ CLOUD.session=null; LS.removeItem('cloud_session'); }
+function cloudUid(){ return CLOUD.session&&CLOUD.session.user&&CLOUD.session.user.id; }
+function cloudReady(){ return typeof CLOUD!=='undefined' && CLOUD.on && !!cloudUid(); }
+function cloudErr(j, status){ var e=new Error((j&&(j.error_description||j.msg||j.message||j.error))||('Server error ('+status+')')); e.status=status; return e; }
+function cloudNotFound(e){ return !!e && (e.status===404 || (e.status===400 && /not.?found/i.test(e.message))); }
+function cloudNewId(){ return b64(crypto.getRandomValues(new Uint8Array(12))).replace(/[^A-Za-z0-9]/g,''); }
+function cloudRedirect(){ return /^https?:$/.test(location.protocol) ? '?redirect_to='+encodeURIComponent(location.origin+location.pathname) : ''; }
+
+async function cloudAuth(method, path, body, token){
+  var h={ apikey:CLOUD_KEY };
+  if(body!==undefined) h['Content-Type']='application/json';
+  if(token) h.Authorization='Bearer '+token;
+  var r=await fetch(CLOUD_URL+'/auth/v1/'+path, { method:method, headers:h, body:body===undefined?undefined:JSON.stringify(body) });
+  var j=null; try{ j=await r.json(); }catch(e){}
+  if(!r.ok) throw cloudErr(j, r.status);
+  return j||{};
+}
+async function cloudToken(force){
+  var s=CLOUD.session; if(!s) throw cloudErr({ message:'Signed out' }, 401);
+  if(force || Date.now()>s.expires_at-60000){
+    if(!CLOUD._refresh) CLOUD._refresh=cloudAuth('POST','token?grant_type=refresh_token',{ refresh_token:s.refresh_token })
+      .then(cloudSaveSession)
+      .catch(function(e){ if(e.status>=400 && e.status<500){ cloudClearSession(); e.status=401; } throw e; })
+      .finally(function(){ CLOUD._refresh=null; });
+    await CLOUD._refresh;
+  }
+  return CLOUD.session.access_token;
+}
+async function cloudFetch(path, opts, retried){
+  opts=opts||{};
+  var h=Object.assign({ apikey:CLOUD_KEY, Authorization:'Bearer '+(await cloudToken()) }, opts.headers||{});
+  var r=await fetch(CLOUD_URL+path, Object.assign({}, opts, { headers:h }));
+  if(r.status===401 && !retried){ await cloudToken(true); return cloudFetch(path, opts, true); }
+  if(!r.ok){ var j=null; try{ j=await r.json(); }catch(e){} throw cloudErr(j, r.status); }
+  return r;
+}
+
+// What still needs uploading survives a reload or going offline
+function cloudDirtyKeys(){ try{ return JSON.parse(LS.getItem('cloud_dirty')||'{}'); }catch(e){ return {}; } }
+function cloudPdfQueue(){ try{ return JSON.parse(LS.getItem('cloud_pdfq')||'{}'); }catch(e){ return {}; } }
+function cloudMark(k){ if(typeof CLOUD==='undefined'||!CLOUD.on) return; var d=cloudDirtyKeys(); d[k]=1; LS.setItem('cloud_dirty', JSON.stringify(d)); cloudSoon(); }
+function cloudPdfMark(id, op){ if(typeof CLOUD==='undefined'||!CLOUD.on) return; var q=cloudPdfQueue(); q[id]=op; LS.setItem('cloud_pdfq', JSON.stringify(q)); cloudSoon(); }
+function cloudSoon(ms){ if(!cloudReady()||!VAULT.unlocked) return; clearTimeout(CLOUD.timer); CLOUD.timer=setTimeout(cloudSync, ms==null?1500:ms); }
+function cloudPulledKey(){ return 'cloud_pulled:'+cloudUid(); }
+function cloudPdfPath(id){ return cloudUid()+'/'+encodeURIComponent(id); }
+
+function cloudLocalValue(k){
+  if(k==='__vault'){ var m=vaultMeta(); if(!m) return ''; m=Object.assign({}, m); delete m.touch; return JSON.stringify(m); } // Touch ID only works on the device that set it up
+  var v=LS.getItem(k); return v==null?'':v; // '' tells other devices it was deleted
+}
+async function cloudPush(){
+  var keys=Object.keys(cloudDirtyKeys()); if(!keys.length) return 0;
+  var rows=keys.map(function(k){ return { user_id:cloudUid(), k:k, v:cloudLocalValue(k) }; });
+  for(var i=0;i<rows.length;i+=20){
+    await cloudFetch(CLOUD_TABLE+'?on_conflict=user_id,k', { method:'POST', headers:{ 'Content-Type':'application/json', Prefer:'resolution=merge-duplicates,return=minimal' }, body:JSON.stringify(rows.slice(i,i+20)) });
+  }
+  var now=cloudDirtyKeys();
+  rows.forEach(function(r){ if(cloudLocalValue(r.k)===r.v) delete now[r.k]; }); // changed again meanwhile? keep it queued
+  LS.setItem('cloud_dirty', JSON.stringify(now));
+  return rows.length;
+}
+async function cloudApply(k, v){
+  if(k==='__vault'){
+    if(!v) return false;
+    var m=JSON.parse(v), cur=vaultMeta();
+    m.touch=(cur&&cur.touch)||null;
+    LS.setItem('vault', JSON.stringify(m)); VAULT.meta=m;
+    return false;
+  }
+  if(k.indexOf('enc:')!==0) return false;
+  var name=k.slice(4);
+  if((LS.getItem(k)||'')===v) return false;
+  if(!v){ LS.removeItem(k); delete VAULT.cache[name]; return true; }
+  if(VAULT.unlocked){ try{ VAULT.cache[name]=await decStr(v); }catch(e){ console.warn('Couldn\'t decrypt synced '+name, e); return false; } }
+  LS.setItem(k, v);
+  return true;
+}
+async function cloudPull(){
+  var since=LS.getItem(cloudPulledKey()), q=CLOUD_TABLE+'?select=k,v,updated_at&order=updated_at.asc';
+  if(since){ var t=Date.parse(since); q+='&updated_at=gt.'+encodeURIComponent(isNaN(t)?since:new Date(t-5000).toISOString()); } // small overlap: re-applying is harmless
+  var rows=await (await cloudFetch(q)).json();
+  var dirty=cloudDirtyKeys(), changed=false;
+  for(var i=0;i<rows.length;i++){ if(!dirty[rows[i].k] && await cloudApply(rows[i].k, rows[i].v)) changed=true; }
+  if(rows.length) LS.setItem(cloudPulledKey(), rows[rows.length-1].updated_at);
+  return changed;
+}
+
+async function cloudPdfFlush(){
+  var q=cloudPdfQueue(), ids=Object.keys(q);
+  for(var i=0;i<ids.length;i++){
+    var id=ids[i], op=q[id];
+    if(op==='put'){
+      var v=await pdfRaw(id);
+      if(v && typeof v!=='string'){
+        var iv=new Uint8Array(v.iv), ct=new Uint8Array(v.ct), buf=new Uint8Array(iv.length+ct.length);
+        buf.set(iv,0); buf.set(ct,iv.length);
+        await cloudFetch('/storage/v1/object/pdfs/'+cloudPdfPath(id), { method:'POST', headers:{ 'Content-Type':'application/octet-stream', 'x-upsert':'true' }, body:buf });
+      }
+    } else {
+      try{ await cloudFetch('/storage/v1/object/pdfs/'+cloudPdfPath(id), { method:'DELETE' }); }catch(e){ if(!cloudNotFound(e)) throw e; }
+    }
+    var now=cloudPdfQueue(); if(now[id]===op){ delete now[id]; LS.setItem('cloud_pdfq', JSON.stringify(now)); }
+  }
+}
+// A PDF saved on another device is fetched (still encrypted) the first time you open it here
+async function cloudPdfDownload(id){
+  if(!cloudReady()) return null;
+  try{
+    var r=await cloudFetch('/storage/v1/object/authenticated/pdfs/'+cloudPdfPath(id));
+    var buf=new Uint8Array(await r.arrayBuffer());
+    if(buf.length<13) return null;
+    var rec={ v:1, iv:buf.slice(0,12), ct:buf.slice(12).buffer };
+    var db=await pdfDb();
+    await new Promise(function(res,rej){ var tx=db.transaction('pdfs','readwrite'); tx.objectStore('pdfs').put(rec, id); tx.oncomplete=function(){ res(); }; tx.onerror=function(){ rej(tx.error); }; });
+    return rec;
+  }catch(e){ if(!cloudNotFound(e)) console.warn('PDF download failed', e); return null; }
+}
+
+// Delete everything in your account (used by "Forgot passcode" and when replacing the account's copy)
+async function cloudWipe(){
+  var uid=cloudUid();
+  await cloudFetch(CLOUD_TABLE+'?user_id=eq.'+uid, { method:'DELETE', headers:{ Prefer:'return=minimal' } });
+  for(var guard=0; guard<50; guard++){
+    var items=await (await cloudFetch('/storage/v1/object/list/pdfs', { method:'POST', headers:{ 'Content-Type':'application/json' }, body:JSON.stringify({ prefix:uid, limit:1000, offset:0 }) })).json();
+    if(!items || !items.length) break;
+    await cloudFetch('/storage/v1/object/pdfs', { method:'DELETE', headers:{ 'Content-Type':'application/json' }, body:JSON.stringify({ prefixes:items.map(function(it){ return uid+'/'+it.name; }) }) });
+    if(items.length<1000) break;
+  }
+  LS.removeItem(cloudPulledKey()); LS.removeItem('cloud_dirty'); LS.removeItem('cloud_pdfq');
+}
+
+// First time this device's tracker joins the account: queue every encrypted entry and PDF
+async function cloudLinkAll(){
+  var m=vaultMeta(); if(!m.id){ m.id=cloudNewId(); saveVaultMeta(m); }
+  var d=cloudDirtyKeys(); d.__vault=1;
+  Object.keys(LS).forEach(function(k){ if(k.indexOf('enc:')===0) d[k]=1; });
+  LS.setItem('cloud_dirty', JSON.stringify(d));
+  try{
+    var db=await pdfDb();
+    var keys=await new Promise(function(res,rej){ var q=db.transaction('pdfs').objectStore('pdfs').getAllKeys(); q.onsuccess=function(){ res(q.result||[]); }; q.onerror=function(){ rej(q.error); }; });
+    var pq=cloudPdfQueue(); keys.forEach(function(k){ pq[k]='put'; }); LS.setItem('cloud_pdfq', JSON.stringify(pq));
+  }catch(e){ console.warn('Couldn\'t list PDFs to upload', e); }
+  toast('☁️ Uploading your encrypted payslips to your account…');
+}
+// A new device: copy the account's encrypted tracker here, then unlock it with your passcode
+async function cloudAdopt(){
+  var rows=await (await cloudFetch(CLOUD_TABLE+'?select=k,v,updated_at&order=updated_at.asc')).json();
+  Object.keys(LS).forEach(function(k){ if(k.indexOf('enc:')===0) LS.removeItem(k); });
+  rows.forEach(function(r){
+    if(r.k==='__vault' && r.v){ var m=JSON.parse(r.v); m.touch=null; LS.setItem('vault', JSON.stringify(m)); }
+    else if(r.k.indexOf('enc:')===0 && r.v) LS.setItem(r.k, r.v);
+  });
+  LS.setItem('cloud_dirty','{}'); LS.setItem('cloud_pdfq','{}');
+  if(rows.length) LS.setItem(cloudPulledKey(), rows[rows.length-1].updated_at);
+}
+// Set this device's own copy aside (not deleted) before using the account's
+function cloudBackupLocal(){
+  var stamp=new Date().toISOString().slice(0,10);
+  Object.keys(LS).forEach(function(k){ if(k==='vault' || k.indexOf('enc:')===0){ LS.setItem('bak'+stamp+':'+k, LS.getItem(k)); LS.removeItem(k); } });
+}
+
+async function cloudSync(){
+  if(!cloudReady() || !VAULT.unlocked) return;
+  if(CLOUD.busy){ CLOUD.again=true; return CLOUD.busy; }
+  CLOUD.busy=(async function(){
+    renderSyncStatus();
+    try{
+      await VAULT.pending;
+      await cloudPush();
+      await cloudPdfFlush();
+      var changed=await cloudPull();
+      CLOUD.lastSync=Date.now(); CLOUD.error=''; CLOUD.offline=false;
+      if(changed) refreshViews();
+    }catch(e){
+      console.warn('Sync failed', e);
+      CLOUD.offline=!e.status;
+      CLOUD.error=!cloudUid()?'You\'ve been signed out. Lock the tracker and sign in again to keep syncing.':(e.message||'Unknown error');
+    }finally{
+      CLOUD.busy=null; renderSyncStatus();
+      if(CLOUD.again){ CLOUD.again=false; cloudSoon(500); }
+    }
+  })();
+  return CLOUD.busy;
+}
+async function cloudStart(){
+  if(!cloudReady()) return;
+  try{
+    if(CLOUD.wipeFirst){ await cloudWipe(); CLOUD.wipeFirst=false; CLOUD.linkAll=true; }
+    if(CLOUD.linkAll){ CLOUD.linkAll=false; await cloudLinkAll(); }
+  }catch(e){ console.error(e); alert('Couldn\'t prepare your account for syncing: '+e.message+'\n\nLock the tracker and sign in again to retry.'); return; }
+  if(!CLOUD.started){
+    CLOUD.started=true;
+    document.addEventListener('visibilitychange', function(){ if(document.visibilityState==='visible') cloudSoon(0); });
+    window.addEventListener('online', function(){ cloudSoon(0); });
+    setInterval(function(){ if(document.visibilityState==='visible') cloudSync(); }, 60000);
+  }
+  cloudSync();
+}
+function syncAgo(t){ var s=Math.round((Date.now()-t)/1000); return s<60?'just now':Math.round(s/60)+' min ago'; }
+function renderSyncStatus(){
+  var el=document.getElementById('sec-acct-status'); if(!el || !CLOUD.on) return;
+  if(!cloudUid()){ el.textContent='Signed out. Lock the tracker and sign in again to sync.'; return; }
+  var n=Object.keys(cloudDirtyKeys()).length+Object.keys(cloudPdfQueue()).length;
+  var wait=n?(n+' change'+(n>1?'s':'')+' waiting to upload.'):'';
+  var s='Signed in as '+CLOUD.session.user.email+'. ';
+  if(CLOUD.busy) s+='Syncing…';
+  else if(CLOUD.error) s+=(CLOUD.offline?'Offline. ':'Sync problem: '+CLOUD.error+' ')+wait;
+  else if(n) s+=wait;
+  else if(CLOUD.lastSync) s+='Synced '+syncAgo(CLOUD.lastSync)+'.';
+  el.textContent=s;
+}
+
+// ── Sign-in screens ──
+var SIGNUP=false;
+function friendlyAuthError(e){
+  var m=(e&&e.message)||'';
+  if(!e.status) return 'Couldn\'t reach the server. Check your internet connection.';
+  if(/invalid login|invalid_grant|invalid credentials/i.test(m)) return 'That email or password isn\'t right.';
+  if(/not confirmed/i.test(m)) return 'Confirm your email first: open the link we emailed you, then sign in.';
+  if(/signups? not allowed|signup.*disabled/i.test(m)) return 'New accounts are turned off for this tracker.';
+  if(/already registered|already exists/i.test(m)) return 'There\'s already an account with that email. Sign in instead.';
+  return m;
+}
+function toggleSignup(on){
+  SIGNUP=on;
+  $('btn-signin').textContent=on?'Create account':'Sign in';
+  $('btn-signup-toggle').textContent=on?'Already have an account? Sign in':'New here? Create your account';
+  $('acct-pass').setAttribute('autocomplete', on?'new-password':'current-password');
+  $('acct-pass').placeholder=on?'Choose an account password (8+ characters)':'Account password';
+  $('lock-sub').textContent=on?'Create your account':'Sign in to your account';
+  showLockError('');
+}
+async function doSignIn(){
+  var email=$('acct-email').value.trim(), pass=$('acct-pass').value, btn=$('btn-signin');
+  if(!email || !pass){ showLockError('Enter your email and password.'); return; }
+  if(SIGNUP && pass.length<8){ showLockError('Use at least 8 characters for your account password.'); return; }
+  busy(btn,true,SIGNUP?'Creating account…':'Signing in…'); showLockError('');
+  try{
+    if(SIGNUP){
+      var j=await cloudAuth('POST','signup'+cloudRedirect(),{ email:email, password:pass });
+      if(!j.access_token){
+        busy(btn,false); $('acct-pass').value=''; toggleSignup(false);
+        $('lock-sub').textContent='✅ Account created. Open the confirmation link we emailed to '+email+', then sign in here.';
+        return;
+      }
+      cloudSaveSession(j);
+    } else {
+      cloudSaveSession(await cloudAuth('POST','token?grant_type=password',{ email:email, password:pass }));
+    }
+    $('acct-pass').value=''; busy(btn,false);
+    await cloudBoot();
+    return;
+  }catch(e){ showLockError(friendlyAuthError(e)); }
+  busy(btn,false);
+}
+async function doAcctForgot(){
+  var email=$('acct-email').value.trim();
+  if(!email){ showLockError('Type your email above first, then tap this again.'); $('acct-email').focus(); return; }
+  try{ await cloudAuth('POST','recover'+cloudRedirect(),{ email:email }); showLockError(''); $('lock-sub').textContent='📧 If there\'s an account for '+email+', a reset link is on its way. Open it on this device.'; }
+  catch(e){ showLockError(friendlyAuthError(e)); }
+}
+async function doNewPass(){
+  var p=$('acct-newpass').value, btn=$('btn-newpass');
+  if(p.length<8){ showLockError('Use at least 8 characters.'); return; }
+  busy(btn,true,'Saving…');
+  try{ await cloudAuth('PUT','user',{ password:p }, await cloudToken()); $('acct-newpass').value=''; busy(btn,false); toast('Account password changed'); await cloudBoot(); return; }
+  catch(e){ showLockError(friendlyAuthError(e)); }
+  busy(btn,false);
+}
+// Links in sign-up and password-reset emails come back here with the sign-in in the address (#access_token=…)
+async function cloudHandleRedirect(){
+  var h=location.hash; if(!h || h.length<2) return null;
+  var p=new URLSearchParams(h.slice(1));
+  if(!p.get('access_token') && !p.get('error')) return null;
+  history.replaceState(null, '', location.pathname+location.search);
+  if(p.get('error')) return { error:(p.get('error_description')||p.get('error')).replace(/\+/g,' ') };
+  var tok=p.get('access_token');
+  var u=await cloudAuth('GET','user',undefined,tok);
+  cloudSaveSession({ access_token:tok, refresh_token:p.get('refresh_token'), expires_in:parseInt(p.get('expires_in')||'3600',10), user:u });
+  return { type:p.get('type') };
+}
+// Decide which lock screen to show once we know what's in the account and on this device
+async function cloudBoot(){
+  if(!cloudLoadSession()){ setLockMode('signin'); return; }
+  setLockMode('busy','Connecting to your account…');
+  var row;
+  try{ row=(await (await cloudFetch(CLOUD_TABLE+'?select=v&k=eq.__vault')).json())[0]||null; }
+  catch(e){
+    if(!cloudUid() || e.status===401){ cloudClearSession(); setLockMode('signin'); showLockError('Please sign in again.'); return; }
+    if(vaultMeta()){ CLOUD.offline=true; setLockMode('unlock'); $('lock-sub').textContent='Offline: unlocking the copy saved on this device. Changes sync when you\'re back online.'; return; }
+    setLockMode('busy','Couldn\'t reach your account ('+friendlyAuthError(e)+')', true); return;
+  }
+  var local=vaultMeta();
+  try{
+    if(row && row.v){
+      var cm=JSON.parse(row.v);
+      if(!local){ setLockMode('busy','Downloading your encrypted tracker…'); await cloudAdopt(); setLockMode('unlock'); return; }
+      if(local.id && local.id===cm.id){
+        if(!cloudDirtyKeys().__vault) await cloudApply('__vault', row.v); // passcode may have been changed on another device
+        setLockMode('unlock'); return;
+      }
+      setLockMode('conflict'); return;
+    }
+  }catch(e){ setLockMode('busy','Couldn\'t download your tracker ('+friendlyAuthError(e)+')', true); return; }
+  CLOUD.linkAll=true; // the account is empty: this device's tracker becomes the account's
+  setLockMode(local?'unlock':'setup');
+}
+async function bootLock(){
+  if(!CLOUD.on){ setLockMode(vaultMeta()?'unlock':'setup'); return; }
+  try{
+    var red=await cloudHandleRedirect();
+    if(red && red.error){ setLockMode('signin'); showLockError(red.error); return; }
+    if(red && red.type==='recovery'){ setLockMode('newpass'); return; }
+  }catch(e){ setLockMode('signin'); showLockError('That link didn\'t work: '+friendlyAuthError(e)); return; }
+  await cloudBoot();
+}
+async function doConflict(useCloud){
+  if(useCloud){
+    if(!confirm('Use your account\'s tracker on this device?\n\nThis device\'s own copy is set aside as a backup, not deleted.')) return;
+    try{ setLockMode('busy','Downloading your encrypted tracker…'); cloudBackupLocal(); await cloudAdopt(); setLockMode('unlock'); }
+    catch(e){ setLockMode('busy','Couldn\'t download your tracker ('+friendlyAuthError(e)+')', true); }
+  } else {
+    if(!confirm('Replace the tracker in your account with this device\'s?\n\nYour other devices will switch to this copy. The account\'s current copy is removed once you unlock with this device\'s passcode.')) return;
+    CLOUD.wipeFirst=true; setLockMode('unlock');
+  }
+}
+function wipeLocalTracker(){
+  Object.keys(LS).forEach(function(k){ if(k==='vault' || k.indexOf('enc:')===0 || k.indexOf('cloud_')===0 || /^bak\d{4}-\d{2}-\d{2}:/.test(k)) LS.removeItem(k); });
+  PROTECTED.forEach(function(k){ LS.removeItem(k); });
+  try{ indexedDB.deleteDatabase('payslip-pdfs'); }catch(e){}
+}
+async function doSignOut(){
+  if(!confirm('Sign out of your account on this device?')) return;
+  var wipe=confirm('Also remove the tracker\'s saved copy from this device?\n\nA good idea on a shared or borrowed computer. Everything stays in your account.\n\nOK = remove it   ·   Cancel = keep it here');
+  if(wipe){
+    try{ await cloudSync(); }catch(e){}
+    var n=Object.keys(cloudDirtyKeys()).length+Object.keys(cloudPdfQueue()).length;
+    if(n && !confirm(n+' change'+(n>1?'s haven\'t':' hasn\'t')+' uploaded yet and would be lost. Remove anyway?')) return;
+  }
+  try{ await fetch(CLOUD_URL+'/auth/v1/logout', { method:'POST', headers:{ apikey:CLOUD_KEY, Authorization:'Bearer '+CLOUD.session.access_token } }); }catch(e){}
+  cloudClearSession();
+  if(wipe) wipeLocalTracker();
+  lockNow();
+}
+
 // ══ LOCK SCREEN ══
 var lastActive=Date.now();
 function lockMinutes(){ var m=parseInt(LS.getItem('lock_minutes')||'10',10); return m>0?m:10; }
 async function lockNow(){
   try{ await VAULT.pending; }catch(e){}
+  if(cloudReady() && VAULT.unlocked){ try{ await Promise.race([cloudSync(), new Promise(function(r){ setTimeout(r,4000); })]); }catch(e){} }
   VAULT.key=null; VAULT.cache={}; VAULT.unlocked=false; currentUser=null;
   location.replace(location.pathname+location.search);
 }
 function showLockError(msg){ var e=$('login-error'); e.textContent=msg; e.style.display=msg?'block':'none'; }
-function setLockMode(mode){
-  ['lock-unlock','lock-setup','lock-touch-offer'].forEach(function(id){ $(id).style.display='none'; });
+function setLockMode(mode, msg, canRetry){
+  ['lock-signin','lock-newpass','lock-busy','lock-conflict','lock-unlock','lock-setup','lock-touch-offer'].forEach(function(id){ $(id).style.display='none'; });
   showLockError('');
   var m=vaultMeta();
-  if(mode==='unlock'){
-    $('lock-sub').textContent='Locked — your payslips are encrypted on this device.';
+  if(mode==='signin'){
+    toggleSignup(SIGNUP);
+    $('lock-signin').style.display='block';
+    setTimeout(function(){ ($('acct-email').value?$('acct-pass'):$('acct-email')).focus(); },50);
+  } else if(mode==='newpass'){
+    $('lock-sub').textContent='Choose a new password for your account.';
+    $('lock-newpass').style.display='block';
+    setTimeout(function(){ $('acct-newpass').focus(); },50);
+  } else if(mode==='busy'){
+    $('lock-sub').textContent=canRetry?'Something went wrong':'One moment…';
+    $('lock-busy-msg').textContent=msg||'Connecting…';
+    $('btn-busy-retry').style.display=canRetry?'':'none';
+    $('btn-busy-signout').style.display=canRetry?'':'none';
+    $('lock-busy').style.display='block';
+  } else if(mode==='conflict'){
+    $('lock-sub').textContent='Signed in as '+CLOUD.session.user.email;
+    $('lock-conflict').style.display='block';
+  } else if(mode==='unlock'){
+    $('lock-sub').textContent=cloudReady()?('Signed in as '+CLOUD.session.user.email+'. Enter your tracker passcode.'):'Locked — your payslips are encrypted on this device.';
     $('lock-unlock').style.display='block';
     var hasTouch=!!(m&&m.touch&&touchAvailable());
     $('btn-touch').style.display=hasTouch?'':'none';
     $('lock-or').style.display=hasTouch?'':'none';
     setTimeout(function(){ $('lock-pass').focus(); },50);
   } else if(mode==='setup'){
-    $('lock-sub').textContent='Choose a passcode to encrypt your payslips on this device.';
+    $('lock-sub').textContent=cloudReady()?'Choose a tracker passcode. Your payslips are encrypted with it before they\'re saved or uploaded.':'Choose a passcode to encrypt your payslips on this device.';
+    $('setup-cloud-note').style.display=cloudReady()?'block':'none';
     $('lock-setup').style.display='block';
     setTimeout(function(){ $('setup-pass').focus(); },50);
   } else if(mode==='touch'){
@@ -1142,6 +1577,7 @@ function enterApp(){
   ensureJobs();
   refreshViews();
   migratePdfs().then(function(n){ if(n) renderDashboard(); }).finally(syncInit);
+  cloudStart();
 }
 async function doUnlockPass(){
   var pass=$('lock-pass').value, btn=$('btn-unlock');
@@ -1181,9 +1617,13 @@ async function doEnrolFromOffer(){
   busy(btn,false);
 }
 async function doForgot(){
-  var ok=prompt('Forgot your passcode? Your encrypted payslips can\'t be recovered without it.\n\nYou can start again: this wipes the tracker\'s saved payslips, jobs, goals and API key on this device. Your PDFs on the Desktop are untouched, so you can re-import them from your connected folders.\n\nType RESET to wipe and start again.');
+  var ok=prompt('Forgot your passcode? Your encrypted payslips can\'t be recovered without it.\n\nYou can start again: this wipes the tracker\'s saved payslips, jobs, goals and API key on this device'+(cloudReady()?' AND in your account (every device)':'')+'. Your PDFs on the Desktop are untouched, so you can re-import them from your connected folders.\n\nType RESET to wipe and start again.');
   if(ok!=='RESET') return;
-  Object.keys(LS).forEach(function(k){ if(k.indexOf('enc:')===0) LS.removeItem(k); });
+  if(cloudReady()){
+    try{ await cloudWipe(); }
+    catch(e){ alert('Couldn\'t clear the tracker in your account ('+friendlyAuthError(e)+'). Nothing was wiped. Try again when you\'re online.'); return; }
+  }
+  Object.keys(LS).forEach(function(k){ if(k.indexOf('enc:')===0 || k.indexOf('cloud_dirty')===0 || k.indexOf('cloud_pdfq')===0 || k.indexOf('cloud_pulled')===0) LS.removeItem(k); });
   PROTECTED.forEach(function(k){ LS.removeItem(k); });
   LS.removeItem('vault');
   try{ indexedDB.deleteDatabase('payslip-pdfs'); }catch(e){}
@@ -1195,6 +1635,7 @@ function openSecurity(){ renderSecurity(); $('sec-modal').classList.add('open');
 function closeSecurity(){ $('sec-modal').classList.remove('open'); ['sec-cur','sec-new','sec-new2','sec-key'].forEach(function(id){ $(id).value=''; }); $('sec-msg').textContent=''; }
 function renderSecurity(){
   var m=vaultMeta()||{}, key=SS.getItem('gemini_key')||'';
+  $('sec-acct').style.display=CLOUD.on?'':'none'; renderSyncStatus();
   $('sec-touch-status').textContent=m.touch?'On — unlock with your fingerprint.':(touchAvailable()?'Off':'Not available in this browser');
   $('sec-touch-btn').textContent=m.touch?'Turn off':'Set up Touch ID';
   $('sec-touch-btn').disabled=!m.touch && !touchAvailable();
@@ -1271,17 +1712,20 @@ async function pdfPut(id, dataUrl){
   var db=await pdfDb();
   return new Promise(function(res,rej){
     var tx=db.transaction('pdfs','readwrite'); tx.objectStore('pdfs').put({ v:1, iv:o.iv, ct:o.ct }, id);
-    tx.oncomplete=function(){ res(); }; tx.onerror=function(){ rej(tx.error); }; tx.onabort=function(){ rej(tx.error); };
+    tx.oncomplete=function(){ cloudPdfMark(id,'put'); res(); }; tx.onerror=function(){ rej(tx.error); }; tx.onabort=function(){ rej(tx.error); };
   });
 }
 async function pdfGet(id){
   var v=await pdfRaw(id);
+  if(v==null) v=await cloudPdfDownload(id); // saved on another device
   if(v==null) return null;
   if(typeof v==='string') return v; // older, not-yet-encrypted copy
   if(!VAULT.key) return null;
-  return TD.decode(await aesDec(VAULT.key, v.iv, v.ct));
+  try{ return TD.decode(await aesDec(VAULT.key, v.iv, v.ct)); }
+  catch(e){ var c=await cloudPdfDownload(id); if(c) return TD.decode(await aesDec(VAULT.key, c.iv, c.ct)); throw e; }
 }
 function pdfDel(id){
+  cloudPdfMark(id,'del');
   return pdfDb().then(function(db){ return new Promise(function(res){
     var tx=db.transaction('pdfs','readwrite'); tx.objectStore('pdfs').delete(id);
     tx.oncomplete=function(){ res(); }; tx.onerror=function(){ res(); };
@@ -1530,6 +1974,7 @@ function renderDashboard(){
   renderPayslipList();
   renderOverviewGoals();
   renderWrappedBanner();
+  renderTaxCountdowns();
   checkMilestones();
 }
 
@@ -2813,7 +3258,7 @@ function downloadBlob(blob, name){
 }
 function loadScript(src, sri){ return new Promise(function(res,rej){ var s=document.createElement('script'); s.src=src; if(sri){ s.integrity=sri; s.crossOrigin='anonymous'; s.referrerPolicy='no-referrer'; } s.onload=res; s.onerror=function(){ rej(new Error('Couldn\'t load '+src)); }; document.head.appendChild(s); }); }
 async function taxZip(){
-  var btn=$('tax-zip'); btn.disabled=true; var label=btn.innerHTML; btn.textContent='Zipping…';
+  var ok=false; var btn=$('tax-zip'); btn.disabled=true; var label=btn.innerHTML; btn.textContent='Zipping…';
   try{
     if(typeof JSZip==='undefined') await loadScript('https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js','sha384-+mbV2IY1Zk/X1p/nWllGySJSUN8uMs+gUAN10Or95UBH0fpj6GfKgPmgC5EXieXG');
     var zip=new JSZip(), rows=taxRows(), used={}, n=0;
@@ -2833,8 +3278,10 @@ async function taxZip(){
     var blob=await zip.generateAsync({ type:'blob' });
     downloadBlob(blob, 'Payslips '+fyLong(TAX_FY).replace(/\s/g,' ')+'.zip');
     toast('📦 Zipped '+n+' payslip PDFs'+(nr?' and '+nr+' receipt'+(nr!==1?'s':''):''));
+    ok=true;
   }catch(e){ alert('Couldn\'t make the zip: '+e.message); }
   btn.disabled=false; btn.innerHTML=label;
+  return ok;
 }
 
 // ══ SHIFT HEATMAP ══
@@ -3360,8 +3807,9 @@ function renderTaxReturn(){
   if(!RET_FY || fys.indexOf(RET_FY)<0) RET_FY=fys.indexOf(currentFY()-1)>=0?currentFY()-1:fys[0];
   $('ret-fy').innerHTML=fys.map(function(fy){ return '<option value="'+fy+'"'+(fy===RET_FY?' selected':'')+'>'+fyLong(fy)+' return</option>'; }).join('');
   var fy=RET_FY, d=taxReturnData(fy), tm=lodgeTiming(fy), t=TAX_TABLES[fy];
+  if(d.r.checks && d.r.checks.lodge) tm={ k:'due', t:'You\'ve marked this return as lodged'+(d.r.lodgedAt?' on '+shortDate(payDate(d.r.lodgedAt)):'')+'. Nice work!' };
   $('ret-sub').textContent='Income year 1 July '+(fy-1)+' – 30 June '+fy+' · everything you\'ll need for myTax, filled in from your tracker';
-  var html='<div class="ret-banner '+tm.k+'">'+(tm.k==='late'?'⏰ ':tm.k==='due'?'📅 ':'🕒 ')+esc(tm.t)+'</div>';
+  var html='<div class="glass ret-countdown" id="ret-countdown">'+taxCountdownHtml(false)+'</div><div class="ret-banner '+tm.k+'">'+(d.r.checks&&d.r.checks.lodge?'✅ ':tm.k==='late'?'⏰ ':tm.k==='due'?'📅 ':'🕒 ')+esc(tm.t)+'</div>';
 
   // Do I need to lodge?
   var need, needCls;
@@ -3418,6 +3866,11 @@ function renderTaxReturn(){
     '<li><strong>Private health insurance:</strong> say whether you had hospital cover. If you\'re on a family policy, myTax usually pre-fills the details.</li><li><strong>Study loans (HELP etc.):</strong> only if you have one — it\'s pre-filled.</li></ul>'));
   steps.push(step('lodge', fy, '6. Check and lodge', '<ul class="ret-list"><li>Compare myTax\'s estimate with the one above. Big difference? Something\'s probably missing or entered twice.</li><li>Lodge, then keep your payslips and receipts for 5 years — the <strong>Tax time</strong> page can zip them all up.</li><li>Refunds usually arrive in your bank in about 2 weeks.</li></ul>'));
   html+='<div class="ret-steps">'+steps.join('')+'</div>';
+  if(d.r.checks && d.r.checks.lodge){
+    html+=d.r.archivedAt
+      ? '<div class="glass ret-card ret-archive done"><div class="ret-archive-icon">✅</div><div class="ret-archive-text"><strong>Records saved</strong><div class="goal-sub">You downloaded this year\'s records on '+shortDate(payDate(d.r.archivedAt))+'. Keep them until at least '+(fy+5)+'.</div></div><button class="btn btn-ghost no-print" data-retzip="1">Download again</button></div>'
+      : '<div class="glass ret-card ret-archive"><div class="ret-archive-icon">📦</div><div class="ret-archive-text"><strong>Save your records for '+fyLong(fy)+'</strong><div class="goal-sub">Download one zip with this year\'s payslips (sorted by job), receipts and summary spreadsheets. Keep it somewhere backed up, like a "Tax records" folder in iCloud Drive — the ATO asks you to keep records for 5 years after you lodge.</div></div><button class="btn btn-accent no-print" data-retzip="1">Download records</button></div>';
+  }
   html+='<div class="tax-note">This is a guide built from the payslips and receipts in your tracker, not tax advice. Your income statements in myTax are the official figures. Questions? Call the ATO on 13 28 61, or use a registered tax agent.</div>';
   $('ret-body').innerHTML=html;
   updateRetProgress();
@@ -3429,12 +3882,19 @@ function updateRetProgress(){
 function onRetEvent(e){
   var t=e.target;
   if(e.type==='click'){
+    var z=t.closest('[data-retzip]');
+    if(z){ var fyz=RET_FY; TAX_FY=fyz; z.disabled=true; z.textContent='Zipping…';
+      taxZip().then(function(ok){ if(ok){ setRet(fyz,{ archivedAt:todayIso() }); toast('📦 Records for '+fyLong(fyz)+' downloaded — pop them in a safe, backed-up folder'); } renderTaxReturn(); });
+      return; }
     var b=t.closest('[data-copy]');
     if(b){ var v=b.dataset.copy; (navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(function(){ b.textContent='Copied'; setTimeout(function(){ b.textContent='Copy'; },1400); }).catch(function(){ prompt('Copy this:', v); }); }
     return;
   }
   if(t.dataset.retcheck && e.type==='change'){
-    var r=retFor(RET_FY); r.checks[t.dataset.retcheck]=t.checked; setRet(RET_FY,{ checks:r.checks });
+    var r=retFor(RET_FY); r.checks[t.dataset.retcheck]=t.checked; var patch={ checks:r.checks };
+    if(t.dataset.retcheck==='lodge') patch.lodgedAt=t.checked?todayIso():'';
+    setRet(RET_FY,patch);
+    if(t.dataset.retcheck==='lodge'){ renderTaxReturn(); if(t.checked){ setTimeout(function(){ var a=document.querySelector('.ret-archive'); if(a) a.scrollIntoView({ behavior:'smooth', block:'center' }); },100); } }
     t.closest('.ret-step').classList.toggle('done', t.checked); updateRetProgress();
     if(t.checked && ['start','income','other','deductions','medicare','lodge'].every(function(i){ return retFor(RET_FY).checks[i]; })){ confetti(); toast('🎉 Tax return done for '+fyLong(RET_FY)+'!'); }
   }
@@ -3442,10 +3902,52 @@ function onRetEvent(e){
 }
 function printTaxReturn(){ document.body.setAttribute('data-print','taxreturn'); window.print(); setTimeout(function(){ document.body.removeAttribute('data-print'); },500); }
 
+// ══ TAX COUNTDOWN ══
+// Before 1 July: counts down to when you can lodge. 1 July – 31 Oct: counts down to the due date (unless already lodged).
+function nextTaxWindow(now){
+  now=now||new Date();
+  var y=now.getFullYear(), open=new Date(y,6,1,0,0,0), due=new Date(y,9,31,23,59,59);
+  var lodged=function(fy){ try{ return !!(retFor(fy).checks||{}).lodge; }catch(e){ return false; } };
+  if(now<open) return { mode:'until', target:open, fy:y };
+  if(now<=due && !lodged(y)) return { mode:'open', target:due, fy:y };
+  return { mode:'until', target:new Date(y+1,6,1,0,0,0), fy:y+1 };
+}
+function splitWDH(ms){ var h=Math.max(0,Math.floor(ms/36e5)); return { w:Math.floor(h/168), d:Math.floor((h%168)/24), h:h%24 }; }
+function taxCountdownHtml(compact){
+  var n=nextTaxWindow(), p=splitWDH(n.target-new Date());
+  var when=n.target.toLocaleDateString('en-AU',{ weekday:'short', day:'numeric', month:'long', year:'numeric' });
+  var label=n.mode==='open'?'left to lodge your '+fyLong(n.fy)+' return yourself':'until you can lodge your '+fyLong(n.fy)+' return';
+  var unit=function(v,s){ return '<div class="cd-unit"><b>'+v+'</b><span>'+s+(v===1?'':'s')+'</span></div>'; };
+  if(compact) return '<span class="cd-mini-icon">'+(n.mode==='open'?'⏳':'🗓️')+'</span><div class="cd-mini-text"><strong>'+p.w+'w '+p.d+'d '+p.h+'h</strong> '+label+'</div><span class="cd-mini-go">›</span>';
+  return '<div class="cd-head">'+(n.mode==='open'?'⏳ Tax time is open':'🗓️ Next tax return')+'</div>'+
+    '<div class="cd-units">'+unit(p.w,'week')+unit(p.d,'day')+unit(p.h,'hour')+'</div>'+
+    '<div class="cd-sub">'+label+' — '+(n.mode==='open'?'due ':'opens ')+when+(n.mode==='until'?'. Best to wait until your income statements say "Tax ready" (usually by mid-July).':'.')+'</div>';
+}
+function renderTaxCountdowns(){
+  if(!VAULT.unlocked) return;
+  var big=$('ret-countdown'); if(big) big.innerHTML=taxCountdownHtml(false);
+  var mini=$('taxcd-slot'); if(mini) mini.innerHTML='<button class="cd-mini glass" data-goto="taxreturn">'+taxCountdownHtml(true)+'</button>';
+}
+setInterval(renderTaxCountdowns, 30000);
+
 // ══ WIRE UP ALL EVENTS ══
 document.addEventListener('DOMContentLoaded', function(){
   // Login
-  setLockMode(vaultMeta()?'unlock':'setup');
+  bootLock();
+  $('btn-signin').addEventListener('click', doSignIn);
+  $('acct-pass').addEventListener('keydown', function(e){ if(e.key==='Enter') doSignIn(); });
+  $('acct-email').addEventListener('keydown', function(e){ if(e.key==='Enter') $('acct-pass').focus(); });
+  $('btn-signup-toggle').addEventListener('click', function(){ toggleSignup(!SIGNUP); });
+  $('btn-acct-forgot').addEventListener('click', doAcctForgot);
+  $('btn-newpass').addEventListener('click', doNewPass);
+  $('acct-newpass').addEventListener('keydown', function(e){ if(e.key==='Enter') doNewPass(); });
+  $('btn-busy-retry').addEventListener('click', cloudBoot);
+  $('btn-busy-signout').addEventListener('click', function(){ cloudClearSession(); setLockMode('signin'); });
+  $('btn-conflict-cloud').addEventListener('click', function(){ doConflict(true); });
+  $('btn-conflict-local').addEventListener('click', function(){ doConflict(false); });
+  $('btn-conflict-signout').addEventListener('click', function(){ cloudClearSession(); setLockMode('signin'); });
+  $('sec-sync-btn').addEventListener('click', function(){ cloudSync(); });
+  $('sec-signout-btn').addEventListener('click', doSignOut);
   $('btn-unlock').addEventListener('click', doUnlockPass);
   $('lock-pass').addEventListener('keydown', function(e){ if(e.key==='Enter') doUnlockPass(); });
   $('btn-touch').addEventListener('click', doUnlockTouch);
