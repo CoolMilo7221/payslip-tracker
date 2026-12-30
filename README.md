@@ -1,6 +1,6 @@
 # Payslip Tracker
 
-A single-page payslip tracker (`index.html`). You sign in with an account so you can use it on any phone or computer.
+A single-page payslip tracker (`index.html`). Your passcode opens it on any phone or computer.
 
 ## How sign-in and sync work
 
@@ -18,7 +18,7 @@ There's no account: **your tracker passcode is the only thing you type, on any d
 5. Unlock once on the device that has your payslips (it creates the online tracker), then turn **Allow new users to sign up** off in Supabase.
 
 ## Good to know
-- **Forgot passcode** wipes the tracker on this device *and* in your account, because encrypted data can't be recovered without the passcode.
+- **Forgot passcode** wipes the tracker on this device *and* online, because encrypted data can't be recovered without the passcode.
 - **Forget this device** (Security → Sync between devices) can also remove the copy from the device, which is useful on a borrowed computer.
 - Touch ID is set up per device.
 - Folder auto-import (reading payslips from a Desktop folder) only works in Chrome/Edge on a computer.
